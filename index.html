@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>🎲Jogo do Numero Secreto🎲</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <h1>🎲Jogo do Numero Secreto🎲</h1>
+        <p>Digite um Número Secreto de <strong>1 a 10</strong> e tente acertar</p>
+
+        <input type="number" id="palpite" min="1" max="10" placeholder="Seu palpite">
+        <button onclick="verificar()">Chutar</button>
+        <p id="resultado"></p>
+
+        <script>
+        let numeroSecreto = Math.floor(Math.random() * 10) + 1;
+        let tentativas = 3;
+
+        function verificar() {
+            let palpite = document.getElementById('palpite').value;
+            let resultado = document.getElementById('resultado');
+            let botao = document.getElementById('botao');
+
+            palpite = Number(palpite);
+
+            if (palpite === numeroSecreto) {
+                resultado.innerHTML = "Acertou🎉";
+                botao.disabled = true;
+            } else {
+                tentativas = tentativas - 1;
+                if (tentativas > 0) {
+                    resultado.innerHTML =
+                        "Errouu! você ainda tem " + tentativas + " tentativas.";
+                } else {
+                    resultado.innerHTML =
+                        "fim de jogo! O número secreto era " + numeroSecreto + ".";
+                    botao.disabled = true;
+             
+            }
+        }
+        }
+        </script>
+    </body>
+</html>
